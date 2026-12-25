@@ -1,0 +1,148 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[a4paper,textwidth=158mm,textheight=234mm,centering]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdfauthor={Zhouding Liu}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft --- Version 1.0, December 25, 2026}
+\title[Conditioned Brownian lifetime]{Conditioned Brownian lifetime along hyperbolic geodesics}
+\keywords{Conditioned Brownian motion, Green function, Bergman space, conformal mapping}
+\begin{document}
+\begin{abstract}
+In a bounded smooth simply connected planar domain the expected lifetime of conditioned Brownian motion increases strictly when either pole moves away from the other along their common hyperbolic geodesic. In particular the supremum over interior pairs equals the supremum over boundary pairs. We prove a disk integral inequality for all square-integrable analytic weights by computing Green moments and showing that the derivative matrix has negative off-diagonal entries and positive weighted row sums.
+\end{abstract}
+\maketitle
+\section{The two poles}
+Let $G$ be the Dirichlet Green function of $-\Delta$ on a bounded smooth simply connected planar domain $\Omega$. Write $dA$ for area measure and put
+\[
+ L(x,y)=\frac{\int_\Omega G(x,z)G(z,y)\,dA(z)}{G(x,y)},\qquad x\ne y .
+\]
+This is the lifetime in the normalization with generator $\Delta$. Distinct boundary arguments are interpreted by limits. Griffin, McConnell and Verchota \cite{GMV} studied the comparison with one pole on the boundary. Dall'Acqua, Grunau and Sweers \cite[Conjecture 3]{DGS} asked for equality of the two suprema below and established the disk case.
+\begin{thm}\label{main}
+Fix an interior pole $y$. Along any hyperbolic geodesic ray from $y$, $L(x,y)$ increases strictly as $x$ moves away from $y$. If the geodesic has endpoints $\alpha,\beta$ ordered as $\alpha,x,y,\beta$, then
+\[
+ L(x,y)<L(\alpha,\beta),\qquad
+ \sup_{x\ne y\in\Omega} L(x,y)=
+ \sup_{\alpha\ne\beta\in\partial\Omega} L(\alpha,\beta).
+\]
+\end{thm}
+
+\section{The disk inequality}
+Write $\mathbb D$ for the unit disk, $d\mu=dA/(2\pi)$,
+$g_u(z)=\log|(1-\bar u z)/(z-u)|$ and $z=\rho e^{i\theta}$. Fix $0<s<1$ and put $t=-\log s$, $C=(s^{-1}-s)/t=2\sinh(t)/t$.
+\begin{lem}\label{disk}
+For every nonzero analytic $h\in L^2(\mathbb D,dA)$,
+\[
+ \int_{\mathbb D}g_s(z)\left[C\log(1/\rho)-(\rho^{-1}-\rho)\cos\theta\right]|h(z)|^2\,d\mu(z)>0 .
+\]
+\end{lem}
+\begin{proof}
+For integers $a,b\ge1$ the Green moments are
+\begin{equation}\label{mom}
+ J_{ab}=\int_{\mathbb D}g_s(z) z^{a-1}\bar z^{b-1}\,d\mu(z)
+ =\frac{s^{|a-b|}-s^{a+b}}{4ab}.
+\end{equation}
+Indeed the zero boundary solution of the Poisson equation with source $\rho^{a+b-2}e^{i(a-b)\theta}$ is
+$(\rho^{|a-b|}-\rho^{a+b})e^{i(a-b)\theta}/(4ab)$, as follows by applying $-\Delta$ in polar coordinates. Evaluate it at $s$. The formula persists under small simultaneous shifts of $a,b$ with angular frequency fixed. The radial flux at zero vanishes and the source remains integrable. Differentiation under the integral in this direction is justified by local integrability with an extra logarithm. At the edges, taking the limit at fixed nonzero angular frequency gives
+$J_{0b}=ts^b/(2b)$ and $J_{a0}=ts^a/(2a)$.
+
+Let $D_{ab}$ be the moment with the extra bracketed weight in the lemma. With $\partial$ denoting simultaneous unit increase of $a,b$, the identity
+$2(\rho^{-1}-\rho)\cos\theta=1/z+1/\bar z-z-\bar z$ gives
+\begin{equation}\label{mat}
+ 2D_{ab}=-C\partial J_{ab}-J_{a-1,b}-J_{a,b-1}+J_{a+1,b}+J_{a,b+1}.
+\end{equation}
+This matrix is real symmetric.
+
+\smallskip\noindent\emph{Off-diagonal entries.}
+Suppose $b>a$. Write $d=b-a$, $U_a=\int_0^{2t}e^{-ax}\,dx$, including $U_0=2t$. Then $J_{ab}=s^dU_a/(4b)$. Substitution in \eqref{mat} gives
+\begin{align*}
+ 8b s^{-d}D_{ab}
+ &=B_a+U_a\left(\frac Cb-\frac{s^{-1}}{b-1}-\frac{s}{b+1}\right),\\
+ B_a&=-CU'_a-sU_{a-1}+s^{-1}U_{a+1}-(s^{-1}-s)U_a\\
+ &=2\int_0^{2t}e^{-ax}
+ \left[\frac{\sinh t}{t}(x-t)-\sinh(x-t)\right]dx .
+\end{align*}
+The formula also covers $b=a+1$ since the neighboring diagonal moments have the same expression at $d=0$. The bracket in the integral is odd about $t$ and strictly positive to its right in $(t,2t)$ by strict convexity of $\sinh$ there in the variable $x-t$. Pairing with the decreasing exponential gives $B_a<0$. Moreover $C<2\cosh t=s^{-1}+s$ and
+\[
+ \frac{s^{-1}}{b-1}+\frac{s}{b+1}-\frac{s^{-1}+s}{b}
+ =\frac{s^{-1}}{b(b-1)}-\frac{s}{b(b+1)}>0 .
+\]
+Thus every off-diagonal entry is negative.
+
+\smallskip\noindent\emph{Weighted row sums.}
+Put $S_a=\sum_{b\ge1}bJ_{ab}$, $T_a=\sum_{b\ge1}J_{ab}$,
+$R_a=\sum_{b\ge1}bD_{ab}$ and $A=(1+s)/(4(1-s))$. All sums have geometric tails at fixed $a$. Summing \eqref{mom} on the two sides of $a$ yields
+\[
+ S_a=A(1-s^a)/a\quad(a\ge1),\qquad S_0=ts/[2(1-s)].
+\]
+Since $-\partial J_{ab}=J_{ab}(1/a+1/b)-ts^{a+b}/(2ab)$ and
+$\sum_{b\ge1} b(J_{a,b-1}-J_{a,b+1})=J_{a0}+2T_a$, we have
+\begin{align*}
+ 2R_a&=(C-2)T_a+E_a,\\
+ E_a&=\frac{CS_a}a-\frac{Ct s^{a+1}}{2a(1-s)}
+        -S_{a-1}+S_{a+1}-J_{a0}.
+\end{align*}
+The first term $(C-2)T_a$ is positive. For the second, use
+$S_k^*=A\int_0^t e^{-kx}\,dx$ for $k\ge0$ and denote the resulting expression by $E_a^*$. Only $S_0$ changes, with $S_0=S_0^*-t/4$, so $E_a=E_a^*+\ind_{\{a=1\}}t/4$. Using $Ct=2\sinh t$ gives
+\begin{align*}
+ aE_a^*/A
+ &= C\int_0^t e^{-ax}\,dx-2a\int_0^t\sinh x\,e^{-ax}\,dx
+     -s^a\left[2(1-s)+\frac{t}{2A}\right]\\
+ &=\int_0^t e^{-ax}(C-2\cosh x)\,dx
+      +2s^a\tanh(t/2)(\sinh t-t).
+\end{align*}
+The last line follows by integration by parts and
+$\cosh t-1=\sinh t\tanh(t/2)$. Its integral is strictly positive since $C$ is the average of $2\cosh x$ on $[0,t]$. Indeed, multiplying the integral by $t$ gives
+\[
+ \int_{0<x<y<t}(e^{-ax}-e^{-ay})(2\cosh y-2\cosh x)\,dx\,dy>0.
+\]
+The remaining term is positive as well. This proves $R_a>0$ in every row.
+
+\smallskip\noindent\emph{Passage to analytic functions.}
+For a polynomial $h(z)=\sum_{a=1}^N c_a z^{a-1}$ use
+$2\operatorname{Re}(c_a\bar c_b)\le(b/a)|c_a|^2+(a/b)|c_b|^2$ on the negative off-diagonal terms. We obtain
+\[
+ \sum_{a,b\le N}D_{ab}c_a\bar c_b
+ \ge\sum_{a\le N}\frac{|c_a|^2}{a}\sum_{b\le N} bD_{ab}
+ \ge\sum_{a\le N}\frac{R_a}{a}|c_a|^2 .
+\]
+The omitted entries have negative sign. Taylor polynomials converge in the Bergman norm and uniformly on compact subsets. The full weight has integrable singularities of size $O(\rho^{-1}+|\log\rho|)$ at zero and at most logarithmic size at $s$. Near the circle it is bounded. Thus the integrals converge, and keeping one nonzero coefficient on the right gives strict positivity.
+\end{proof}
+
+\section{Geodesic derivative and boundary limits}
+Choose a conformal map $f:\mathbb D\to\Omega$ taking $0,s$ to $x,y$ respectively by precomposition with a disk automorphism. Conformal invariance and the area formula give
+\[
+ H(u,s)=L(f(u),f(s))=\int_{\mathbb D}
+ \frac{g_u(z)g_s(z)}{g_u(s)}|f'(z)|^2\,d\mu(z).
+\]
+Here $f'$ is square integrable since $\Omega$ has finite area. Along the real diameter, $g_0(s)=t$ and the derivative of $g_u(z)$ at $u=0$ is $(\rho^{-1}-\rho)\cos\theta$. Hence
+\[
+ -\partial_u H(0,s)=\frac1t\int_{\mathbb D}g_s(z)
+ \left[C\log(1/\rho)-(\rho^{-1}-\rho)\cos\theta\right]|f'(z)|^2\,d\mu(z)>0
+\]
+by Lemma~\ref{disk}. Near zero the difference quotients of the translated logarithm converge in local $L^1$ by its local $W^{1,1}$ regularity, and the other factors are smooth there. Away from zero the derivative is uniformly bounded for small real $u$, with the logarithmic pole at $s$ integrable. This justifies differentiation. Normalizing anew at every pair shows strict increase away from the fixed pole. Symmetry permits moving either pole.
+
+For completeness, let disk points $u,v$ approach distinct circle points. Write $\delta_z=1-|z|$. The identity
+\[
+ g_u(z)=\tfrac12\log\left(1+
+ \frac{(1-|u|^2)(1-|z|^2)}{|z-u|^2}\right)
+\]
+gives pointwise limits of $g_u(z)/\delta_u$, $g_v(z)/\delta_v$ and a positive finite limit of $g_u(v)/(\delta_u\delta_v)$. The smooth boundary gives a smooth extension of $f$ with bounded derivative. Near the first endpoint $g_v(z)/\delta_v\le C_0\delta_z$ uniformly. On $|z-u|\le\delta_u$ we have $\delta_z\le2\delta_u$, so the integral of the normalized product there is $O(\delta_u^2)$ by scaling the logarithm. Elsewhere in this neighborhood it is bounded pointwise by $C_1\delta_z^2/|z-u|^2\le4C_1$. The same estimates hold at the other endpoint. This gives uniform integrability and the asserted joint boundary limit.
+
+Move $x$ a positive distance toward $\alpha$, obtaining a strict increase. Continue both poles out to their respective endpoints. Monotonicity and the joint limit preserve at least the first strict gain. Conversely every boundary value is a limit of interior values. This proves Theorem~\ref{main}.\qed
+\begin{thebibliography}{2}
+\bibitem{DGS} A. Dall'Acqua, H.-Ch. Grunau and G. H. Sweers, \href{https://www.mi.uni-koeln.de/~gsweers/pdf/CBM.pdf}{On a conditioned Brownian motion and a maximum principle on the disk}, \emph{J. Anal. Math.} \textbf{93} (2004), 309--329.
+\bibitem{GMV} P. S. Griffin, T. R. McConnell and G. Verchota, \href{https://www.numdam.org/article/AIHPB_1993__29_2_229_0.pdf}{Conditioned Brownian motion in simply connected planar domains}, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{29} (1993), 229--249.
+\end{thebibliography}
+\end{document}
